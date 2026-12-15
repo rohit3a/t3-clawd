@@ -572,7 +572,8 @@ p>[data-draft-project-trigger] {
 [data-model-picker-sidebar] [data-model-picker-provider]:not([data-model-picker-provider=favorites]) [aria-pressed=true] {
   background: rgba(127,127,127,.12) !important;
 }
-/* model list sizes to its content and scrolls past ~6 rows */
+/* model list keeps one fixed height (about 6 rows) so the picker never jumps
+   when you switch providers; longer lists scroll */
 [data-model-picker-content] div:has(>[role=listbox]) {
   display: flex !important;
   flex-direction: column !important;
@@ -585,7 +586,7 @@ p>[data-draft-project-trigger] {
   height: auto !important;
   flex: 0 1 auto !important;
   min-height: 0 !important;
-  &>div { height: auto !important; flex: 0 1 auto !important; min-height: 0 !important; max-height: 236px !important; }
+  &>div { height: 236px !important; flex: 0 1 auto !important; min-height: 0 !important; max-height: 236px !important; }
 }
 
 /* reasoning effort: one segmented bar below the list */
