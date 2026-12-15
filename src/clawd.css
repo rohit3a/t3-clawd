@@ -401,12 +401,8 @@ p>[data-draft-project-trigger] {
 }
 @keyframes t3p { 50% { opacity: .35; scale: .8; } }
 [data-timeline-row-kind=context-compaction] { font-size: 13px; opacity: .85; }
-/* approval and question cards */
-[data-pending-user-input-options] [aria-checked=true],
-[data-pending-user-input-options] [aria-pressed=true] {
-  border-color: var(--o) !important;
-  box-shadow: 0 0 0 1px var(--o) inset !important;
-}
+/* question cards: no outline on picked options, the clay radio or checkbox is the cue
+   (an outline per option stacked into a wall of boxes on multi-select questions) */
 
 
 /* --- Composer ------------------------------------------------------------- */
