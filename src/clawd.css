@@ -411,12 +411,15 @@ p>[data-draft-project-trigger] {
 
 /* --- Composer ------------------------------------------------------------- */
 
-[data-slot=composer-host] {
+/* the outer host only gets a card look when nothing is attached on top;
+   with a question, plan or queue card attached, the inner surface carries it
+   (see "banners attached" below), or the host draws a second box around both */
+[data-slot=composer-host]:not(:has([data-composer-banner-surface=attached])) {
   border-radius: 14px !important;
   border: 1px solid rgba(127,127,127,.22) !important;
   box-shadow: var(--csh) !important;
 }
-.dark [data-slot=composer-host] {
+.dark [data-slot=composer-host]:not(:has([data-composer-banner-surface=attached])) {
   background: #2A2A2A !important;
   border-color: #3C3C3C !important;
   &:focus-within { border-color: #505050 !important; }
@@ -433,6 +436,7 @@ p>[data-draft-project-trigger] {
     background: var(--off) !important;
     box-shadow: none !important;
     opacity: 1 !important;
+    color: var(--offi) !important;
     & svg { color: var(--offi) !important; stroke: var(--offi) !important; }
   }
 }
@@ -446,6 +450,7 @@ p>[data-draft-project-trigger] {
 /* banners attached above the composer (queued messages, plans, errors) */
 [data-slot=composer-host]:has([data-composer-banner-surface=attached]) {
   border-color: transparent !important;
+  border-radius: 14px !important;
   background: transparent !important;
   box-shadow: none !important;
   & [data-chat-composer-main-surface] {
