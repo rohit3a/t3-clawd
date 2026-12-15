@@ -28,11 +28,12 @@
   --o2: #C96442;                   /* clay hover */
   --o3: #B5573A;                   /* clay pressed */
   --o4: #E8937A;                   /* clay text on dark */
+  --ot: #E08A6D;                   /* small clay text, 4.5:1 on cards */
   --hi: #EFEFF0;
   --hi2: #fff;
   --mu: #A3A3A3;
   --mu2: #7E7F80;
-  --mu3: #8E8F8F;
+  --mu3: #969797;
   --seg: #3A3A3A;                  /* segmented control thumb */
   --pop: #2A2A2A;                  /* popover / toast surface */
   --off: #343434;                  /* disabled send button */
@@ -42,6 +43,7 @@
 }
 :root:not(.dark) {
   --pk: #B5573A;                   /* clay text on light */
+  --ot: #A84F33;
   --sb: #fff;
   --sbb: #E5E3DA;
   --sh: rgba(0,0,0,.1);
@@ -116,10 +118,12 @@ div:has(>div>[aria-label="New thread"]) {
     &:hover { border-color: rgba(127,127,127,.3) !important; }
     &:focus-within { border-color: rgba(217,119,87,.6) !important; box-shadow: 0 0 0 3px rgba(217,119,87,.15) !important; }
     & input { font-size: 14px !important; }
+    /* "Recent searches" (shows once you have searched): stays a small icon at the end */
+    &>button { flex: 0 0 auto !important; width: 22px !important; height: 22px !important; margin-right: -4px !important; border-radius: 6px !important; }
   }
 
-  /* shared row shape */
-  &>div>button {
+  /* shared row shape (only the Projects / New thread group, not the search box) */
+  &>div:where(:has(>[aria-label="New thread"]))>button {
     box-sizing: border-box !important;
     width: 100% !important;
     height: 34px !important;
@@ -259,10 +263,10 @@ div:has(>div>[aria-label="New thread"]) [aria-label=Projects] {
 }
 [data-slot=project-monogram] { border-radius: 5px; }
 [aria-label="Settle thread"] {
-  color: var(--o) !important;
+  color: var(--ot) !important;
   font-weight: 500 !important;
   border-radius: 6px !important;
-  & svg { color: var(--o) !important; stroke: var(--o) !important; }
+  & svg { color: var(--ot) !important; stroke: var(--ot) !important; }
   &:hover { color: var(--o4) !important; background: rgba(217,119,87,.14) !important; }
 }
 /* SIGNATURE: a working row shows only its timer, not the word "Working" */
@@ -686,6 +690,9 @@ p>[data-draft-project-trigger] {
 [data-slot=switch][data-checked]>[data-slot=switch-thumb] { background: #fff !important; }
 :is([data-slot=popover-popup],[data-slot=menu-popup],[data-slot=select-popup],[data-slot=combobox-popup],[data-slot=autocomplete-popup]) {
   border-radius: 10px !important;
+  /* solid, so the clay New chat button never glows through a popup */
+  background-color: var(--pop) !important;
+  backdrop-filter: none !important;
   box-shadow: 0 8px 28px var(--sh) !important;
 }
 :is([data-slot=menu-popup],[data-slot=select-popup],[data-slot=combobox-popup],[data-slot=autocomplete-popup]) :is([role=menuitem],[role=menuitemradio],[role=menuitemcheckbox],[role=option]) {
